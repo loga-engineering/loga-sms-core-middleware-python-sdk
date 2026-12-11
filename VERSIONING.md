@@ -20,7 +20,7 @@ Pre-releases use `-rc.N` (release candidate) or `-beta.N`. Tags are always `vMAJ
 
 | SDK line | API V1 | API V2 | Default token endpoint | Branch | Status |
 |---|---|---|---|---|---|
-| **2.x** | Yes, unchanged | Yes | `/oauth/v2/token` (HTTP Basic) | `main` | Active |
+| **2.x** | Yes, unchanged | Yes | `/oauth/v2/token` (HTTP Basic) | `main`, `2.x` | Active |
 | **1.x** | Yes | No | `/oauth/v1/token` | `1.x` | Maintenance |
 
 - API V1 methods: `send()`, `check_status()`.
@@ -35,6 +35,7 @@ Pre-releases use `-rc.N` (release candidate) or `-beta.N`. Tags are always `vMAJ
 | Branch | Content | Receives |
 |---|---|---|
 | `main` | Current major line (2.x) | Features, fixes, security fixes |
+| `2.x` | Release branch of the 2.x line, equal to `main` until 3.0 work starts | Fast-forwarded from `main` before each 2.x release |
 | `1.x` | Previous major line | Bug fixes and security fixes only, no new feature |
 | `feature/*`, `fix/*` | Work in progress | Merged into `main` (or `1.x`) by pull request |
 
@@ -45,7 +46,7 @@ Rules:
   `git cherry-pick -x <commit>` in a pull request titled `[1.x] <original title>`.
 - A fix that only concerns 1.x (code that no longer exists on `main`) targets `1.x` directly.
 - Tags are created on the branch of their line: `v2.*` on `main`, `v1.*` on `1.x`.
-- When 3.0 ships, a `2.x` branch is created from the last 2.x tag and `main` moves to 3.x.
+- When 3.0 work starts, `main` moves to 3.x and `2.x` keeps the 2.x line (fixes are then backported to it like `1.x`).
 
 ## Support
 
