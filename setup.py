@@ -12,7 +12,7 @@ setup(
     author="Loga Engineering",
     author_email="support@loga-engineering.com",
     url="https://github.com/loga-engineering/loga-sms-python-sdk",
-    packages=find_packages(),
+    packages=find_packages(exclude=["tests", "tests.*"]),
     install_requires=[
         "requests>=2.31.0",
     ],
